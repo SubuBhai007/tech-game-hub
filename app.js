@@ -14,7 +14,6 @@ const firebaseConfig = {
   measurementId: "G-W96F08G6V2"
 };
 
-};
 const configured = !firebaseConfig.apiKey.startsWith("YOUR_");
 let auth, db;
 if (configured) {
