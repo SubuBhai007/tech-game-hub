@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tech & Game Hub — technology, gaming, AI, gadgets and esports news.">
+<meta name="theme-color" content="#0a0a0d">
+<title>Tech & Game Hub | Tech & Gaming News</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topline"><div class="wrap top-inner"><span>THE LATEST IN TECH & GAMING</span><span id="today"></span></div></div>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="brand-mark">T<span>G</span></span><span>TECH <b>& GAME</b><small>HUB</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#latest">Latest</a><a href="#categories">Categories</a><a href="#trending">Trending</a>
+      <button class="admin-link" id="adminOpen">Admin Login</button>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-content">
+    <div class="eyebrow"><i></i> YOUR DAILY DOSE OF DIGITAL</div>
+    <h1>LEVEL UP YOUR<br><span>TECH KNOWLEDGE.</span></h1>
+    <p>Breaking technology, gaming, AI and esports stories — all in one hub.</p>
+    <a class="btn primary" href="#latest">EXPLORE THE LATEST <b>↗</b></a>
+    <div class="hero-stats"><div><b>06</b><span>NEWS CATEGORIES</span></div><div><b>24/7</b><span>TECH & GAMING</span></div><div><b>ONE</b><span>COMMUNITY</span></div></div>
+  </div>
+  <div class="hero-orb">TG<span>H</span></div>
+</section>
+<div class="ticker"><div class="wrap ticker-inner"><b>BREAKING FEED</b><span>Technology • Gaming • Artificial Intelligence • Gadgets • Esports</span><span class="live-dot">● LIVE</span></div></div>
+<main class="wrap main">
+  <section id="latest" class="section">
+    <div class="section-head"><div><div class="eyebrow">STAY IN THE LOOP</div><h2>LATEST <span>NEWS</span></h2></div><span class="section-note" id="articleCount">Fresh stories, updated by our editors</span></div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="All">All News</button>
+      <button class="filter" data-filter="Technology News">Technology</button>
+      <button class="filter" data-filter="Gaming News">Gaming</button>
+      <button class="filter" data-filter="AI News">AI</button>
+      <button class="filter" data-filter="PC & Laptop">PC & Laptop</button>
+      <button class="filter" data-filter="Mobile & Gadgets">Mobile & Gadgets</button>
+      <button class="filter" data-filter="Esports">Esports</button>
+    </div>
+    <div id="newsGrid" class="news-grid"><div class="loading">Loading stories…</div></div>
+  </section>
+  <section id="categories" class="section categories-section">
+    <div class="section-head"><div><div class="eyebrow">EXPLORE YOUR INTERESTS</div><h2>TOP <span>CATEGORIES</span></h2></div></div>
+    <div class="category-grid">
+      <button class="category-card" data-cat="Technology News"><span>⌘</span><b>TECHNOLOGY</b><small>Innovation & industry</small></button>
+      <button class="category-card" data-cat="Gaming News"><span>🎮</span><b>GAMING</b><small>Games & updates</small></button>
+      <button class="category-card" data-cat="AI News"><span>✳</span><b>AI & FUTURE</b><small>Artificial intelligence</small></button>
+      <button class="category-card" data-cat="PC & Laptop"><span>▣</span><b>PC & LAPTOP</b><small>Hardware & performance</small></button>
+      <button class="category-card" data-cat="Mobile & Gadgets"><span>▯</span><b>MOBILE & GADGETS</b><small>Phones & smart devices</small></button>
+      <button class="category-card" data-cat="Esports"><span>🏆</span><b>ESPORTS</b><small>Competitive gaming</small></button>
+    </div>
+  </section>
+  <section id="trending" class="newsletter">
+    <div><div class="eyebrow">DON'T MISS A DROP</div><h2>STAY AHEAD OF THE <span>GAME.</span></h2><p>Follow our latest stories and join the Tech & Game Hub community.</p></div>
+    <a class="btn primary" href="#latest">READ LATEST NEWS ↗</a>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-mark">T<span>G</span></span><span>TECH <b>& GAME</b><small>HUB</small></span></a><p>Independent tech & gaming coverage. Stay curious. Stay updated.</p><span>© <span id="year"></span> Tech & Game Hub</span></div></footer>
+
+<div class="modal" id="adminModal" aria-hidden="true">
+ <div class="modal-card admin-card">
+  <button class="close" id="adminClose" aria-label="Close">×</button>
+  <div class="eyebrow">EDITOR CONTROL ROOM</div><h2>ADMIN <span>ACCESS</span></h2>
+  <div id="loginPanel">
+   <p class="muted">Sign in with the administrator account configured in Firebase Authentication.</p>
+   <label>Email<input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></label>
+   <label>Password<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password"></label>
+   <button class="btn primary full" id="loginBtn">SIGN IN</button>
+   <p class="form-message" id="loginMessage"></p>
+  </div>
+  <div id="editorPanel" class="hidden">
+   <div class="editor-top"><span class="status-pill">SIGNED IN</span><button class="text-btn" id="logoutBtn">Sign out</button></div>
+   <h3>Publish a news article</h3>
+   <label>Headline<input id="postTitle" maxlength="120" placeholder="Write a clear, accurate headline"></label>
+   <label>Category<select id="postCategory"><option>Technology News</option><option>Gaming News</option><option>AI News</option><option>PC & Laptop</option><option>Mobile & Gadgets</option><option>Esports</option></select></label>
+   <label>Cover image URL<input id="postImage" type="url" placeholder="https://... (optional)"></label>
+   <label>Short summary<textarea id="postSummary" rows="2" maxlength="220" placeholder="A short intro for the news card"></textarea></label>
+   <label>Full article<textarea id="postBody" rows="7" placeholder="Write your original article here. You can use paragraphs."></textarea></label>
+   <label>Source / reference URL<input id="postSource" type="url" placeholder="https://source-of-information.com"></label>
+   <button class="btn primary full" id="publishBtn">PUBLISH ARTICLE ↗</button>
+   <p class="form-message" id="publishMessage"></p>
+   <div class="editor-list"><h3>Manage published stories</h3><div id="manageList">Loading…</div></div>
+  </div>
+ </div>
+</div>
+<div class="modal" id="articleModal" aria-hidden="true"><article class="modal-card article-card"><button class="close" id="articleClose">×</button><div id="articleContent"></div></article></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body></html>
