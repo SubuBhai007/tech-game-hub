@@ -5,12 +5,15 @@ import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from
 import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyCZL-R0z3IAXLis9IcGtI2Oi6E8MVeAtMc",
+  authDomain: "tech-game-hub-b3b5a.firebaseapp.com",
+  projectId: "tech-game-hub-b3b5a",
+  storageBucket: "tech-game-hub-b3b5a.firebasestorage.app",
+  messagingSenderId: "488560141719",
+  appId: "1:488560141719:web:051b5ac8d9067da6acd0d2",
+  measurementId: "G-W96F08G6V2"
+};
+
 };
 const configured = !firebaseConfig.apiKey.startsWith("YOUR_");
 let auth, db;
